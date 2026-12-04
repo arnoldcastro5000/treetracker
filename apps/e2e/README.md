@@ -258,3 +258,18 @@ gh workflow run android-e2e.yml --ref <branch> -f spec=02_signup_flow.feature
 - **`noReset: true`**: app data persists between scenarios. `03` relies on a user signed up by `02`
   (run order is alphabetical, so `02` precedes `03`).
 - Test artifacts (videos, screenshots, admin-debug dumps) land in `apps/e2e/test-artifacts/`.
+
+## Web map smoke test (browser, no Android)
+
+A minimal BDD test that checks the deployed web map home page loads. It lives in `features-web/` with its own config (`wdio.web.conf.ts`), so it never touches the Android setup above.
+
+Prerequisites:
+
+- The web map is running, for example on k3s: `./k3s/up.sh web-map` (home page at `http://localhost:8088/map/`).
+- Chrome and its system libraries. webdriverio downloads Chrome for Testing and its driver by itself, but on a fresh Linux/WSL2 install the driver can fail with `libnspr4.so: cannot open shared object file`. Installing `google-chrome-stable` with apt pulls in the missing libraries.
+
+Run:
+
+    npm run test:web
+
+Set `WEB_MAP_URL` to test another environment (default `http://localhost:8088`).

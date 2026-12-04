@@ -5,7 +5,8 @@
   "scripts": {
     "test": "wdio run ./wdio.conf.ts",
     "test:spec": "wdio run ./wdio.conf.ts --spec",
-    "lint": "eslint features utils"
+    "lint": "eslint features utils",
+    "test:web": "wdio run ./wdio.web.conf.ts"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
